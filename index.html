@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa do Ovo Santos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre e popular como a marca, mas com números de quem decide
+   IDEA: o encarte de mercadinho / cartaz de balcão da Casa do Ovo
+   PICTURE: as peças reais do Instagram em cartazes inclinados sobre faixa amarela
+   COLOUR and TYPE: amarelo dominante, vermelho de apoio, laranja de acento, branco; Lilita One + Nunito
+   LAYOUT: faixas cheias que alternam amarelo, branco, laranja e vermelho; uma coluna de leitura com tabelas largas */
+:root{color-scheme:light dark;
+--y:#FFC20E;--r:#D7261E;--o:#F7941D;--w:#fff;
+--bg:light-dark(#fff,#17110a);--ink:light-dark(#2b1a0b,#fff4df);--soft:light-dark(#6b5236,#e3cfae);
+--card:light-dark(#fff,#241a0f);--line:light-dark(#f1dfb9,#3d2c18);--ybg:light-dark(#FFC20E,#3a2a07);--yink:light-dark(#2b1a0b,#ffe7a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,72px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.y{background:var(--ybg);color:var(--yink)}.r{background:var(--r);color:#fff}.o{background:var(--o);color:#2b1a0b}
+nav{position:sticky;top:0;z-index:5;background:var(--r);color:#fff}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:800;font-size:14px;padding:10px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{font-weight:800;font-size:15px;margin-bottom:10px}
+.lead{font-size:clamp(18px,2vw,21px);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stat{background:var(--w);color:#2b1a0b;border-radius:16px;padding:14px 16px;border:3px solid #2b1a0b;box-shadow:4px 4px 0 #2b1a0b}
+.stat b{display:block;font:400 clamp(22px,2.6vw,30px)/1.05 'Lilita One',sans-serif;color:var(--r);white-space:nowrap}
+.stat span{font-size:13px;font-weight:600}
+.posters{position:relative;height:clamp(340px,40vw,500px)}
+.posters img{position:absolute;width:56%;border-radius:14px;border:5px solid #fff;box-shadow:0 18px 40px rgba(60,30,0,.35)}
+.posters .p1{left:0;top:4%;transform:rotate(-6deg);z-index:2}
+.posters .p2{right:0;top:0;transform:rotate(5deg)}
+.posters .p3{left:26%;bottom:0;width:44%;transform:rotate(-1deg);z-index:3}
+.credit{font-size:13px;color:var(--soft);margin-top:8px}
+.hero .credit{color:inherit;opacity:.8}
+.rec{background:var(--r);color:#fff;border-radius:20px;padding:22px 26px;font-size:19px;font-weight:600}
+.rec b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;display:block;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.card small{display:block;color:var(--soft);font-weight:600;font-size:13px}
+.card strong{font:400 24px/1.1 'Lilita One',sans-serif;color:var(--r)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+th{background:var(--y);color:#2b1a0b;text-align:left;font-weight:800;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.hi td{background:light-dark(#fff3cf,#33260f);font-weight:800}
+.o table th{background:#2b1a0b;color:#fff}
+.figimg{border-radius:16px;border:4px solid #fff;box-shadow:0 10px 26px rgba(60,30,0,.22);width:100%;display:block}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
+.step{background:#fff;color:#2b1a0b;border-radius:16px;padding:16px 14px;position:relative}
+.step:first-child{background:var(--y)}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{font-size:14px;margin:0}
+.step:not(:last-child)::after{content:'';position:absolute;right:-9px;top:50%;border:8px solid transparent;border-left-color:#fff;transform:translateY(-50%)}
+.loop{margin-top:12px;font-weight:800}
+.bars{display:grid;gap:18px}
+.bar-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.bar-row>b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:20px}
+.bar{display:flex;flex-direction:column;gap:6px}
+.bar div{height:30px;border-radius:8px;display:flex;align-items:center;padding:0 10px;font-weight:800;font-size:14px;white-space:nowrap}
+.b1{background:var(--o);color:#2b1a0b}.b2{background:var(--r);color:#fff}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-bottom:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.fig{position:relative;min-height:360px;background:var(--card);border-radius:16px;border:2px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{padding-left:34px;position:relative}
+.check li::before{content:'';position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:6px;border:3px solid currentColor}
+ol.plan{padding-left:22px}ol.plan li{margin-bottom:10px}
+.warn{background:var(--o);color:#2b1a0b;border-radius:16px;padding:18px 22px;font-weight:600}
+footer{font-size:14px}
+footer li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px}
+.pdfbtn{position:fixed;right:max(16px,3vw);bottom:max(16px,3vw);z-index:9;background:var(--r);color:#fff;border:3px solid #fff;border-radius:999px;padding:12px 22px;min-height:48px;font:800 16px Nunito,sans-serif;box-shadow:0 8px 22px rgba(60,20,0,.35);cursor:pointer}
+.pdfbtn:hover{background:#b81e17}.pdfbtn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.pdfbtn[disabled]{opacity:.85;cursor:progress}
+.pdfmsg{position:fixed;right:max(16px,3vw);bottom:calc(max(16px,3vw) + 58px);z-index:9;background:#2b1a0b;color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
+.pdfmsg:empty{display:none}
+@media(max-width:900px){.hero .in,.grid2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{right:50%;top:auto;bottom:-15px;transform:translateX(50%);border-left-color:transparent;border-top-color:#fff}}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}.bar-row{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.posters img{transition:transform .4s}.posters:hover .p1{transform:rotate(-9deg) translateX(-6px)}.posters:hover .p2{transform:rotate(8deg) translateX(6px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Seções"><div class="scroll">
+<a href="#resumo">Resumo</a><a href="#produto">Produto</a><a href="#mercado">Mercado</a><a href="#vendas">Vendas</a><a href="#semana">Semana</a><a href="#custos">Custos</a><a href="#resultado">Resultado</a><a href="#projecao">12 meses</a><a href="#riscos">Riscos</a><a href="#decisao">Decisão</a>
+</div></nav>
+
+<header class="band y hero" id="resumo"><div class="in">
+<div>
+<div class="kicker">Apresentação do negócio · dezembro de 2026</div>
+<h1>Casa do Ovo Santos</h1>
+<p class="lead">Distribuidora de ovos para padarias, restaurantes, mercadinhos e famílias de Santos e região, com a marca Casa do Ovo e ovo branco extra da Coag.</p>
+<div class="stats">
+<div class="stat"><b>R$ 45–80 mil</b><span>para abrir</span></div>
+<div class="stat"><b>R$ 12–31 mil</b><span>de resultado por mês com 200 caixas, após a carência</span></div>
+<div class="stat"><b>R$ 373–667 mil</b><span>acumulados em 12 meses, crescendo até 600 caixas</span></div>
+</div>
+</div>
+<div>
+<div class="posters">
+<img class="p1" src="img/fresquinho.jpg" alt="Peça da Casa do Ovo: Como eu consigo ser tão fresquinho?">
+<img class="p2" src="img/superpoderes.jpg" alt="Peça da Casa do Ovo: Dia Mundial do Ovo, um alimento tão versátil">
+<img class="p3" src="img/classificacao.jpg" alt="Peça da Casa do Ovo: ovos classificados por peso">
+</div>
+<div class="credit">Imagens: Instagram @casadoovocatanduva</div>
+</div>
+</div></header>
+
+<section class="band"><div class="in">
+<div class="rec"><b>Recomendação: seguir com o negócio</b>Desde que o primeiro lote só seja pedido com pelo menos 60% das vendas já fechadas. Com os preços e custos definidos, a operação fecha o mês no positivo mesmo no cenário mais cauteloso. O maior risco é o volume cheio desde a primeira semana: ovo que não sai na semana perde valor.</div>
+<h2 style="margin-top:40px">O negócio em números</h2>
+<div class="cards" id="kpis"></div>
+</div></section>
+
+<section class="band y" id="produto"><div class="in grid2">
+<div>
+<h2>Uma marca que já vende e um ovo com origem fiscalizada</h2>
+<p><b>A marca.</b> A Casa do Ovo é uma distribuidora de Catanduva/SP, com loja na R. 15 de Novembro, 1021, que vende no varejo e no atacado. No Instagram tem cerca de 7,3 mil seguidores e 330 publicações, com comunicação alegre: mascote de ovo, galinha na moto de entrega, receitas e curiosidades. O uso da marca em Santos não tem custo.</p>
+<p><b>O que muda aqui.</b> Em Catanduva a promessa é “recebemos ovos duas vezes por semana”. Em Santos a entrega é semanal, então a promessa vira mostrar a data de produção de cada lote: produzido na segunda, na sua casa na terça.</p>
+<p><b>O produto.</b> Ovo branco tipo extra, categoria A, da Coag, Cooperativa Agrícola de Guatapará/SP, registrada no Ministério da Agricultura (SIF/DIPOA nº 0002/1519). Validade de cerca de 25 dias; consumo ideal em 7 a 10 dias após a compra. A Casa do Ovo também fornece alho e outros itens.</p>
+</div>
+<div>
+<img class="figimg" src="img/etiqueta.jpg" alt="Etiqueta da caixa Coag: ovos tipo extra, branco, categoria A, 360 ovos, SIF 0002/1519, lote 18, produção 30/11/2026, validade 25/12/2026">
+<div class="credit" style="color:inherit">Etiqueta de um lote real: produção 30/11/2026, validade 25/12/2026.</div>
+</div>
+</div></section>
+
+<section class="band" id="mercado"><div class="in">
+<h2>Espaço há: nosso lote é menos de 1% do ovo da Baixada</h2>
+<div class="grid2">
+<div>
+<p>A Baixada Santista tem <b>1.867.558 moradores</b> (IBGE, julho de 2025), e cada brasileiro comeu em média <b>288 ovos em 2025</b> (ABPA). Isso dá perto de 10,8 milhões de ovos por semana na região. Nossos 72 mil ovos semanais são cerca de 0,7% desse total.</p>
+<p>Verão e feriados lotam o litoral e aumentam as compras de hotéis, quiosques e restaurantes: boa época para começar.</p>
+<p><b>Sobre preço:</b> quem compra muito consegue ovo um pouco mais barato que o nosso. Por isso não vamos brigar por preço, e sim ganhar com entrega certa, frescor com data visível e venda direta para famílias. O preço do ovo oscila muito: em Bastos a caixa foi de cerca de R$ 90 em janeiro para R$ 148 em fevereiro de 2026 (Cepea).</p>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Referência (caixa de 360 ovos)</th><th class="n">Caixa</th><th class="n">Cartela</th></tr></thead>
+<tbody id="precos"></tbody>
+</table></div>
+</div>
+</div></section>
+
+<section class="band o" id="vendas"><div class="in">
+<h2>Quatro canais: dois trazem margem, dois garantem o giro</h2>
+<div class="grid2">
+<div class="scroll"><table class="stack">
+<thead><tr><th>Canal</th><th>Quem compra</th><th class="n">Preço por cartela</th><th class="n">Ganho</th></tr></thead>
+<tbody id="canais"></tbody>
+</table>
+<p style="margin-top:16px"><b>Clube do Ovo:</b> R$ 110 por mês, 1 cartela por semana, entregue em dia fixo no condomínio, cobrança recorrente no cartão ou Pix agendado. Meta: 10 a 15 condomínios com 20 a 30 assinantes cada.</p>
+<p><b>Regra de preço:</b> custo da semana + o ganho fixo de cada canal, para o lucro por cartela não sumir quando o ovo encarece. Clientes pagam à vista; o fornecedor recebe por boleto em 7 dias.</p>
+</div>
+<div><img class="figimg" src="img/alho.jpg" alt="Alho descascado 1 kg da Casa do Ovo" style="max-width:300px;margin:0 auto"><div class="credit" style="color:inherit;text-align:center">Itens extras, como o alho, entram nos pedidos e no Clube.</div></div>
+</div>
+</div></section>
+
+<section class="band r" id="semana"><div class="in">
+<h2>Cada lote é vendido dentro da própria semana</h2>
+<div class="steps">
+<div class="step"><h3>Terça</h3><p>Lote chega, conferência e troca de avarias</p></div>
+<div class="step"><h3>Terça e quarta</h3><p>Food service: padarias e restaurantes</p></div>
+<div class="step"><h3>Quarta e quinta</h3><p>Revenda: mercadinhos e hortifrútis</p></div>
+<div class="step"><h3>Sexta e sábado</h3><p>Varejo e Clube: famílias e condomínios</p></div>
+<div class="step"><h3>Segunda</h3><p>Sobras ao atacadista, estoque limpo</p></div>
+</div>
+<p class="loop">↺ Novo lote na terça seguinte. Estoque climatizado, como pede a etiqueta.</p>
+</div></section>
+
+<section class="band" id="custos"><div class="in grid2">
+<div>
+<h2>Custo fixo de R$ 15,3 mil por mês, R$ 19,3 mil após a carência</h2>
+<p>Custos que acompanham as vendas: perdas de 1,5%, impostos estimados em 4% (a confirmar com o contador), cartão 2,5% e embalagem de R$ 0,30 no varejo e no Clube.</p>
+<p><b>Para abrir:</b> R$ 15–20 mil de reserva de caixa e R$ 30–60 mil de montagem do ponto, total de R$ 45–80 mil. Como o cliente paga à vista e o lote vence em 7 dias, as vendas da semana pagam o boleto.</p>
+<p style="color:var(--soft)">Ainda fora da conta: pró-labore e taxas anuais.</p>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Item</th><th class="n">Meses 1–6</th><th class="n">Mês 7+</th></tr></thead>
+<tbody id="custosT"></tbody>
+</table></div>
+</div></section>
+
+<section class="band y" id="resultado"><div class="in">
+<h2>Mesmo no cenário conservador, sobra cerca de R$ 12 mil por mês</h2>
+<p>Resultado mensal com 200 caixas por semana, antes da retirada dos sócios. Ponto de equilíbrio: preço médio entre R$ 16,35 e R$ 16,75 por cartela.</p>
+<div class="legend"><span><i style="background:var(--o)"></i>Meses 1 a 6 (aluguel em carência)</span><span><i style="background:var(--r)"></i>A partir do mês 7</span></div>
+<div class="bars" id="bars"></div>
+<div class="scroll" style="margin-top:26px"><table class="stack">
+<thead><tr><th>Cenário</th><th class="n">Varejo</th><th class="n">Clube</th><th class="n">Food service</th><th class="n">Revenda</th><th class="n">Assinantes</th><th class="n">Preço médio</th></tr></thead>
+<tbody id="mix"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="projecao"><div class="in">
+<h2>Crescendo até 600 caixas, o resultado chega a R$ 82 mil por mês</h2>
+<p>Volume dobra no mês 5 (400 caixas) e triplica no mês 9 (600 caixas). Cada degrau leva mais um utilitário e mais equipe; com 600 caixas, espaço maior (aluguel de R$ 6 mil).</p>
+<div class="legend"><span><i style="background:var(--r)"></i>Cenário base</span><span><i style="background:var(--o)"></i>Cenário conservador</span></div>
+<div class="fig" id="fig12" role="img" aria-label="Resultado mensal em 12 meses: base de R$ 28 mil a R$ 82 mil; conservador de R$ 16 mil a R$ 46 mil"></div>
+<div class="scroll" style="margin-top:24px"><table class="stack">
+<thead><tr><th>Período</th><th class="n">Caixas/semana</th><th class="n">Custo fixo/mês</th><th class="n">Resultado/mês (base)</th><th class="n">Resultado/mês (conservador)</th><th class="n">Acumulado (base)</th><th class="n">Acumulado (conservador)</th></tr></thead>
+<tbody id="per"></tbody>
+</table></div>
+<div class="warn" style="margin-top:24px"><b>Atenção aos impostos.</b> Pela Lei Complementar nº 123/2006, o Simples Nacional vai até R$ 4,8 milhões de receita por ano. O ano 1 fica perto desse teto e, com 600 caixas, o ritmo passa de R$ 7 milhões por ano. Os 4% de impostos usados aqui devem ser refeitos com o contador antes de subir para 400 caixas.</div>
+</div></section>
+
+<section class="band o" id="riscos"><div class="in">
+<h2>Riscos e como nos protegemos</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Risco</th><th>Peso</th><th>Proteção</th></tr></thead>
+<tbody id="riscosT"></tbody>
+</table></div>
+</div></section>
+
+<section class="band r" id="decisao"><div class="in grid2">
+<div>
+<h2>Para dizer sim</h2>
+<ul class="check" id="checks"></ul>
+</div>
+<div>
+<h2>Próximos 90 dias</h2>
+<ol class="plan">
+<li><b>Semanas 1 e 2, confirmar:</b> preços em 10 a 15 pontos de Santos e São Vicente, 20 conversas com clientes, primeiros condomínios do Clube.</li>
+<li><b>Semanas 3 a 6, montar:</b> empresa, contador, ponto, licenças, utilitário, WhatsApp com catálogo, Instagram. Fechar contratos até 60% do lote.</li>
+<li><b>Semanas 7 a 12, abrir:</b> primeiro lote antes do pico do verão, Clube em 3 a 5 condomínios, acompanhamento semanal de preço médio, vendas em 7 dias, perdas e lucro do lote.</li>
+</ol>
+<p><b>Para subir de degrau:</b> 4 semanas seguidas vendendo 90% do lote em 7 dias e 60% do próximo volume já contratado.</p>
+</div>
+</div></section>
+
+<footer class="band"><div class="in">
+<h3>Fontes</h3>
+<ul>
+<li><a href="https://www.instagram.com/casadoovocatanduva/">Instagram @casadoovocatanduva</a> — perfil e imagens (consultado em 01/12/2026)</li>
+<li>Etiqueta da caixa Coag, lote 18; condições comerciais informadas por Marcel em 01/12/2026</li>
+<li><a href="https://cepea.org.br/br/indicador/ovos.aspx">Cepea/Esalq — indicador de ovos</a> · <a href="https://www.agrolink.com.br/cotacoes/ovos-brancos-extra-cx-30dz">Agrolink — Bastos</a> · <a href="https://www.noticiasagricolas.com.br/cotacoes/ovos/ovos-extras-ceasas">Notícias Agrícolas — Ceasas</a> · <a href="https://www.band.com.br/agro/noticias/preco-dos-ovos-sobe-e-melhora-poder-de-compra-de-avicultores-em-sp-202602271022">Band/Cepea</a></li>
+<li><a href="https://agenciadenoticias.ibge.gov.br/pt/agencia-noticias/44305-populacao-estimada-do-pais-chega-a-213-4-milhoes-de-habitantes-em-2025.html?lang=pt-BR">IBGE — estimativas de população 2025</a> · <a href="https://www.cnnbrasil.com.br/agro/abpa-producao-de-ovos-no-brasil-atinge-623-bilhoes-de-unidades-em-2025/">CNN Brasil/ABPA — consumo 2025</a></li>
+<li><a href="https://www.planalto.gov.br/ccivil_03/leis/LCP/Lcp123.htm">Lei Complementar nº 123/2006 (Planalto)</a> · <a href="https://wikisda.agricultura.gov.br/dipoa_baselegal/port_1179-2024_beneficiamento_de_ovos.pdf">MAPA — Portaria nº 1.179/2024</a></li>
+</ul>
+<p class="credit">Valores são estimativas para decisão, calculados com os preços e custos informados em 01/12/2026. Resultados antes do pró-labore.</p>
+</div></footer>
+
+<button class="pdfbtn" id="pdfBtn" type="button" hidden>Baixar PDF</button>
+<div class="pdfmsg" id="pdfMsg" role="status" aria-live="polite"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const kpis=[['Entrega','Toda terça, frete pago'],['Lote mínimo','200 caixas · 2.400 cartelas'],['Custo da cartela','R$ 14,00'],['Custo do lote','R$ 33.600/semana'],['Pagamento ao fornecedor','Boleto em 7 dias'],['Venda necessária','~400 cartelas/dia'],['Cliente paga','À vista · Clube recorrente'],['Uso da marca','Sem custo']];
+$('kpis').innerHTML=kpis.map(([a,b])=>`<div class="card"><small>${a}</small><strong>${b}</strong></div>`).join('');
+const precos=[['Bastos/SP, branco extra, na granja (30/out/26)','R$ 123,00','R$ 12,30',0],['Grande SP, branco, entregue (25/ago/26)','R$ 129,98','R$ 13,00',0],['Nosso custo','R$ 140,00','R$ 14,00',1],['Ceasa Campinas, branco grande (10/jul/26)','R$ 171,58','R$ 17,16',0]];
+$('precos').innerHTML=precos.map(([a,b,c,h])=>`<tr${h?' class="hi"':''}><td>${a}</td><td class="n">${b}</td><td class="n">${c}</td></tr>`).join('');
+const canais=[['Clube do Ovo','Famílias em condomínios','R$ 110/mês (≈ R$ 25,40)','+ R$ 11,40'],['Varejo','Famílias, no ponto ou delivery','R$ 24,00','+ R$ 10,00'],['Food service','Padarias, restaurantes, hotéis','R$ 18,00','+ R$ 4,00'],['Revenda','Mercadinhos, hortifrútis','R$ 16,00','+ R$ 2,00']];
+$('canais').innerHTML=canais.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('');
+const custos=[['Ponto comercial',0,4000],['Energia e água',500,500],['Utilitário (estimado)',7000,7000],['Equipe com encargos',4500,4500],['Marketing',1000,1000],['Contabilidade',800,800],['Sistemas',500,500],['Outros (estimado)',1000,1000]];
+const brl=v=>'R$ '+v.toLocaleString('pt-BR');
+const t1=custos.reduce((s,r)=>s+r[1],0),t2=custos.reduce((s,r)=>s+r[2],0);
+$('custosT').innerHTML=custos.map(r=>`<tr><td>${r[0]}</td><td class="n">${brl(r[1])}</td><td class="n">${brl(r[2])}</td></tr>`).join('')+`<tr class="hi"><td>Total</td><td class="n">${brl(t1)}</td><td class="n">${brl(t2)}</td></tr>`;
+const cen=[['Conservador',15.9,11.9,'10%','5%','40%','45%',120,'R$ 18,07'],['Base',28.1,24.1,'20%','10%','45%','25%',240,'R$ 19,44'],['Alvo',34.9,30.9,'25%','15%','40%','20%',360,'R$ 20,21']];
+const mx=Math.max(...cen.map(c=>c[1])),mil=v=>'R$ '+v.toFixed(1).replace('.',',')+' mil';
+$('bars').innerHTML=cen.map(c=>`<div class="bar-row"><b>${c[0]}</b><div class="bar"><div class="b1" style="width:${c[1]/mx*100}%">${mil(c[1])}</div><div class="b2" style="width:${c[2]/mx*100}%">${mil(c[2])}</div></div></div>`).join('');
+$('mix').innerHTML=cen.map(c=>`<tr><td><b>${c[0]}</b></td>${c.slice(3,8).map(v=>`<td class="n">${v}</td>`).join('')}<td class="n">${c[8]}</td></tr>`).join('');
+const base=[28.1,28.1,28.1,28.1,58.4,58.4,54.4,54.4,82.3,82.3,82.3,82.3],cons=[15.9,15.9,15.9,15.9,33.9,33.9,29.9,29.9,45.5,45.5,45.5,45.5];
+const per=[['Meses 1 a 4',200,'R$ 15,3 mil',0,4],['Meses 5 a 8',400,'R$ 28,5–32,5 mil',4,8],['Meses 9 a 12',600,'R$ 48 mil',8,12]];
+const acc=(a,e)=>a.slice(0,e).reduce((s,v)=>s+v,0);
+$('per').innerHTML=per.map(p=>{const b=base.slice(p[3],p[4]),c=cons.slice(p[3],p[4]);const rng=a=>Math.min(...a)===Math.max(...a)?mil(a[0]):mil(Math.min(...a))+' a '+mil(Math.max(...a)).replace('R$ ','');return `<tr><td><b>${p[0]}</b></td><td class="n">${p[1]}</td><td class="n">${p[2]}</td><td class="n">${rng(b)}</td><td class="n">${rng(c)}</td><td class="n">${'R$ '+Math.round(acc(base,p[4]))+' mil'}</td><td class="n">${'R$ '+Math.round(acc(cons,p[4]))+' mil'}</td></tr>`}).join('');
+const riscos=[['Lote cheio desde a 1ª semana','Alto','Pedir o 1º lote só com ~60% das vendas fechadas e um atacadista combinado para sobras'],['Custo um pouco acima de quem compra na granja','Alto','Não competir por preço; foco em famílias, Clube e serviço'],['Preço do ovo oscila muito','Alto','Reajuste semanal dos preços pela mesma regra do fornecedor'],['Impostos ao crescer','Alto','Definir regime com o contador antes de 400 caixas'],['Food service pode pedir prazo','Médio','Testar a venda à vista nas primeiras conversas; Pix na entrega'],['Ovo quebrado ou vencido','Médio','Conferência na terça, troca pelo fornecedor, venda dentro da semana'],['Concorrência de atacarejos','Médio','Entrega em dia certo, frescor comprovado e marca'],['Exclusividade da marca','Médio','Pedir por escrito a exclusividade em Santos e região']];
+$('riscosT').innerHTML=riscos.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('');
+const checks=['60% do volume semanal já vendido','Atacadista combinado para sobras','Exclusividade da marca por escrito','Regra de preço do fornecedor por escrito','Preço de varejo comparado em Santos','Regime de impostos definido','Utilitário e aluguel pós-carência confirmados','Pró-labore definido','R$ 45–80 mil disponíveis'];
+$('checks').innerHTML=checks.map(c=>`<li>${c}</li>`).join('');
+const s=$('fig12');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,small=W<520;const L=small?14:46,R=small?14:24,T=46,B=40;const x=i=>L+(i+.5)*(W-L-R)/12,y=v=>H-B-(v/90)*(H-B-T);
+const bands=[[0,4,'200 caixas'],[4,8,'400 caixas'],[8,12,'600 caixas']];
+let g=bands.map((b,k)=>{const x0=L+b[0]*(W-L-R)/12,x1=L+b[1]*(W-L-R)/12;return `<rect x="${x0}" y="${T-30}" width="${x1-x0}" height="${H-B-T+30}" fill="${k%2?'rgba(255,194,14,.22)':'rgba(255,194,14,.10)'}"/><text x="${(x0+x1)/2}" y="${T-12}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${b[2]}/semana</text>`}).join('');
+const line=(a,c)=>`<path d="${a.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="3"/>`+a.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${c}"><title>Mês ${i+1}: ${mil(v)}</title></circle>`).join('');
+g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="currentColor" opacity=".35"/>`;
+g+=line(cons,'#F7941D')+line(base,'#D7261E');
+const lab=(a,i,dy,c,w)=>`<text x="${x(i)}" y="${y(a[i])+dy}" text-anchor="middle" font-size="13" font-weight="${w}" fill="${c}">${mil(a[i])}</text>`;
+[0,4,8].forEach(i=>g+=lab(base,i,-12,'currentColor',800));[1,7,10].forEach(i=>g+=lab(cons,i,22,'currentColor',600));
+base.forEach((_,i)=>{if(!small||i%2===0)g+=`<text x="${x(i)}" y="${H-B+22}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">${small?'M'+(i+1):'Mês '+(i+1)}</text>`});
+s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const btn=$('pdfBtn'),msg=$('pdfMsg');
+const load=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>no(new Error('load'));document.head.appendChild(t);});
+const makePdf=async dl=>{
+  btn.disabled=true;btn.textContent='Gerando PDF…';msg.textContent='';
+  const root=document.documentElement,prev=root.getAttribute('data-theme');
+  try{
+    await load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    root.setAttribute('data-theme','light');
+    await new Promise(r=>setTimeout(r,250));
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+    const M=10,PW=190,PH=277;let y=M,first=true;
+    const blocks=document.querySelectorAll('body > header, body > section, body > footer');
+    let n=0;
+    for(const el of blocks){
+      n++;btn.textContent=`Gerando PDF… ${Math.round(n/blocks.length*100)}%`;
+      const bg=getComputedStyle(el).backgroundColor;
+      const c=await window.html2canvas(el,{scale:2,useCORS:true,backgroundColor:(bg&&bg!=='rgba(0, 0, 0, 0)')?bg:'#ffffff',logging:false});
+      const k=PW/c.width,h=c.height*k;
+      if(h<=PH){
+        if(!first&&y+h>M+PH){pdf.addPage();y=M;}
+        pdf.addImage(c.toDataURL('image/jpeg',0.88),'JPEG',M,y,PW,h);y+=h+3;first=false;
+      }else{
+        const sh=Math.floor(PH/k);
+        for(let off=0;off<c.height;off+=sh){
+          if(!first){pdf.addPage();}
+          const p=document.createElement('canvas');p.width=c.width;p.height=Math.min(sh,c.height-off);
+          p.getContext('2d').drawImage(c,0,off,c.width,p.height,0,0,c.width,p.height);
+          pdf.addImage(p.toDataURL('image/jpeg',0.88),'JPEG',M,M,PW,p.height*k);y=M+p.height*k+3;first=false;
+        }
+      }
+    }
+    if(prev===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prev);
+    btn.textContent='Salvando…';
+    await dl.save({filename:'casa-do-ovo-santos.pdf',data:pdf.output('blob')});
+    msg.textContent='PDF salvo.';
+  }catch(e){
+    msg.textContent=e&&e.code==='declined'?'Download cancelado.':e&&e.code==='rate_limited'?'Aguarde um instante e tente de novo.':e&&e.message==='load'?'Não foi possível carregar o gerador de PDF.':'Não foi possível gerar o PDF aqui.';
+  }finally{
+    if(prev===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prev);
+    btn.disabled=false;btn.textContent='Baixar PDF';
+    setTimeout(()=>{msg.textContent=''},6000);
+  }
+};
+(async()=>{
+  if(!window.claude||typeof window.claude.use!=='function')return;
+  const dl=await window.claude.use('downloads');
+  if(!dl)return;
+  btn.hidden=false;btn.addEventListener('click',()=>makePdf(dl));
+})();
+}
+</script>
+</body>
+</html>
